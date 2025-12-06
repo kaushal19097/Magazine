@@ -6,6 +6,7 @@ import AnimatedSidebar from "./AnimatedSidebar";
 import AnimatedContent from "./AnimatedContent";
 import type { Metadata } from "next";
 import { generateMetadata as genMetadata } from "@/lib/metadata";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({
   params,
@@ -54,7 +55,7 @@ export default async function PodcastDetails({
     );
 
     if (!podcastData) {
-      return <div>No matching podcast found</div>;
+      notFound();
     }
 
     return (

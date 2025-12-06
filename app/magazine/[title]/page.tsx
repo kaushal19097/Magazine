@@ -8,6 +8,7 @@ import type { Metadata } from "next";
 import { generateMetadata as genMetadata } from "@/lib/metadata";
 import { ArticleSchema, BreadcrumbSchema } from "@/lib/structured-data";
 import { BASE_URL } from "@/lib/constants";
+import { notFound } from "next/navigation";
 
 export async function generateMetadata({
   params,
@@ -69,7 +70,7 @@ export default async function ArticleDetails({
     );
 
     if (!articleData) {
-      return <p>Article not found</p>;
+      notFound();
     }
 
     const matchingArticle = articleData.articles.find(
@@ -86,11 +87,7 @@ export default async function ArticleDetails({
       .slice(0, 3);
 
     if (!matchingArticle) {
-      return (
-        <main className="max-w-[95rem] w-full mx-auto px-4 sm:pt-4 xs:pt-2 lg:pb-4 md:pb-4 sm:pb-2 xs:pb-2">
-          <p>Article not found</p>;
-        </main>
-      );
+      notFound();
     }
 
     const articleImage = matchingArticle.img || "/logos/magazine.jpg";

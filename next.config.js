@@ -8,6 +8,8 @@ const nextConfig = {
     dangerouslyAllowSVG: true,
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
+  // Ensure proper routing for Vercel
+  trailingSlash: false,
 }
 
 module.exports = nextConfig

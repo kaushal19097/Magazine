@@ -6,6 +6,7 @@ import AnimatedContent from "./AnimatedContent";
 import AnimatedAuthorArticles from "./AnimatedAuthorArticles";
 import type { Metadata } from "next";
 import { generateMetadata as genMetadata } from "@/lib/metadata";
+import { notFound } from "next/navigation";
 
 type AuthorData = {
   author: string;
@@ -81,7 +82,7 @@ export default async function AuthorDetails({
     );
 
     if (!authorData) {
-      return <p>Author not found</p>;
+      notFound();
     }
 
     return (
