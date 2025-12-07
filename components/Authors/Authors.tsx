@@ -35,7 +35,7 @@ export default function Authors() {
     >
       {data.map((article) => (
         <motion.article
-          className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-8 md:gap-12 p-4 md:p-8 border border-black"
+          className="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 md:gap-12 p-4 md:p-8 border border-black"
           key={article.id}
           variants={cardAnimation}
           initial={isMobile ? "visible" : "hidden"}
