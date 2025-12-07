@@ -23,7 +23,7 @@ export default function AnimatedAuthorArticles({
 }: AnimatedAuthorArticlesProps) {
   return (
     <motion.div
-      className="grid md:grid-cols-2 border border-black border-collapse"
+      className="grid md:grid-cols-2 md:border border-black border-collapse"
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
@@ -31,7 +31,7 @@ export default function AnimatedAuthorArticles({
     >
       {articles.map((article, index) => (
         <motion.article
-          className="flex items-center gap-2 md:gap-12 p-8 border border-black"
+          className="flex items-center gap-2 md:gap-12 p-2 md:p-8  border border-black"
           key={index}
           variants={cardAnimation}
           whileHover="hover"
@@ -61,7 +61,7 @@ export default function AnimatedAuthorArticles({
                 {article.title}
               </Link>
             </p>
-            <div className="flex gap-8">
+            <div className="grid">
               <span className="flex">
                 <p className="font-semibold pr-2">Date</p>
                 <time dateTime={article.date}>{article.date}</time>
