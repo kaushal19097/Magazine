@@ -9,6 +9,16 @@ import { getPodcasts, PodcastType } from "@/app/functions/getPodcasts";
 
 export default function LatestPodcasts() {
   const [data, setData] = useState<PodcastType[]>([]);
+  const [isMobile, setIsMobile] = useState(true);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     getPodcasts().then(setData).catch(console.error);
@@ -18,9 +28,10 @@ export default function LatestPodcasts() {
     <motion.section 
       className="grid grid-cols-1 md:grid-cols-3  xl:grid-cols-3 max-w-[95rem] w-full mx-auto border border-black border-collapse"
       variants={articleListAnimation}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.2 }}
+      initial={isMobile ? "visible" : "hidden"}
+      animate={isMobile ? "visible" : undefined}
+      whileInView={isMobile ? undefined : "visible"}
+      viewport={isMobile ? undefined : { once: true, amount: 0.1, margin: "-50px" }}
     >
       {data
         .map((podcast) => (
@@ -28,6 +39,10 @@ export default function LatestPodcasts() {
             className="border border-black p-4 md:p-12 " 
             key={podcast.id}
             variants={cardAnimation}
+            initial={isMobile ? "visible" : "hidden"}
+            animate={isMobile ? "visible" : undefined}
+            whileInView={isMobile ? undefined : "visible"}
+            viewport={isMobile ? undefined : { once: true, amount: 0.1, margin: "-50px" }}
             whileHover="hover"
           >
             <motion.div

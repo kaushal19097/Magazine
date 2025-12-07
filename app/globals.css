@@ -72,9 +72,12 @@
   }
   html {
     font-family: General Sans, system-ui, sans-serif;
+    overflow-x: hidden;
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: hidden;
+    position: relative;
   }
 }
 

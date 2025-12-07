@@ -8,9 +8,20 @@ import Loading from "./loading";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { fadeInUp, imageReveal, articleListAnimation, articleItemAnimation, cardAnimation, hoverScale } from "@/lib/animations";
+import { useEffect, useState } from "react";
 
 export default function LatestArticles() {
   const { data } = useArticleContext();
+  const [isMobile, setIsMobile] = useState(true);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   if (data.length > 0 && data[0].articles.length > 0) {
     const allArticles = data[0].articles.sort((a, b) => {
@@ -27,9 +38,10 @@ export default function LatestArticles() {
       <>
         <motion.div 
           className="flex flex-col lg:flex-row gap-6 lg:gap-12 xl:gap-24 mt-6"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
+          initial={isMobile ? "visible" : "hidden"}
+          animate={isMobile ? "visible" : undefined}
+          whileInView={isMobile ? undefined : "visible"}
+          viewport={isMobile ? undefined : { once: true, amount: 0.1, margin: "-50px" }}
           variants={articleListAnimation}
         >
           <div className="lg:w-3/4">
@@ -37,6 +49,10 @@ export default function LatestArticles() {
               <motion.article 
                 key={article.title}
                 variants={articleItemAnimation}
+                initial={isMobile ? "visible" : "hidden"}
+                animate={isMobile ? "visible" : undefined}
+                whileInView={isMobile ? undefined : "visible"}
+                viewport={isMobile ? undefined : { once: true, amount: 0.1, margin: "-50px" }}
               >
                 <div className="flex flex-col md:grid md:grid-cols-[0fr_1fr] lg:grid-cols-[0fr_1fr] gap-6 sm:gap-12">
                   <motion.div
